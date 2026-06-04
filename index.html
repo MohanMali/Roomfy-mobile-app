@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roomify - Single Portal Room Management System</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cockpit-container">
+        <!-- Cockpit Header -->
+        <header class="cockpit-header">
+            <div class="brand-container">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Roomify</h1>
+                    <p>Single Unified Smartphone Simulator • Role-based Login & Mode Transitions</p>
+                </div>
+            </div>
+            <div class="header-actions">
+
+                
+                <!-- Notification Bell Button -->
+                <button class="theme-toggle-btn" id="bell-notification-btn" onclick="toggleNotificationCenter()" title="Notifications" style="position: relative;">
+                    <svg class="bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; display: block;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    <span class="notification-badge" id="bell-badge-count">0</span>
+                </button>
+                
+                <!-- Notification Dropdown Panel -->
+                <div class="notification-dropdown hidden" id="notification-dropdown-panel">
+                    <div class="notif-dropdown-header">
+                        <h3>Notifications</h3>
+                        <button class="clear-notif-btn" onclick="clearAllNotifications()">Clear All</button>
+                    </div>
+                    <div class="notif-dropdown-list" id="notif-list-container">
+                        <!-- Dynamic alerts go here -->
+                    </div>
+                </div>
+
+                <div class="system-status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Simulator Active</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="cockpit-workspace single-device-workspace">
+            <div class="simulator-wrapper">
+                <div class="device-label">
+                    <span class="role-badge unified-badge">UNIFIED APP</span>
+                    <h3>Interactive Roomify App</h3>
+                    <p>Log in as Admin (admin/admin) or Member using a single interface</p>
+                </div>
+                
+                <!-- Single Simulated Smartphone -->
+                <div class="android-phone unified-device">
+                    <div class="phone-case">
+                        <div class="phone-notch"></div>
+                        <div class="phone-status-bar">
+                            <div class="status-time">12:30 PM</div>
+                            <div class="status-icons">
+                                <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.58 10.48 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                                <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z" opacity="0.3"/><path d="M17 5.01L2 20h15z"/></svg>
+                                <svg class="status-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone Screen -->
+                        <div class="phone-screen" id="appScreen">
+                            
+                            <!-- SCREEN 0: APP OPENING / SPLASH SCREEN -->
+                            <div class="screen-view active" id="app-view-splash">
+                                <div class="view-content flex-center splash-content">
+                                    <div class="splash-logo-container">
+                                        <div class="splash-logo">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <h1 class="splash-title">Roomify</h1>
+                                    <p class="splash-subtitle">Unified Smart Room Portal</p>
+                                    <div class="splash-loader-bar">
+                                        <div class="splash-loader-progress"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- SCREEN 1: UNIFIED LOGIN / WELCOME -->
+                            <div class="screen-view" id="app-view-login">
+                                <div class="view-content flex-center">
+                                    <div class="welcome-hero">
+                                        <div class="app-icon-large">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                            </svg>
+                                        </div>
+                                        <h2>Roomify</h2>
+                                        <p>Smart Room Management Portal</p>
+                                    </div>
+                                    
+                                    <div class="alert alert-danger hidden" id="login-error-alert">Invalid credentials. Please check and try again.</div>
+                                    
+                                    <!-- Login Mode Switcher Tabs -->
+                                    <div class="login-tabs">
+                                        <button type="button" class="login-tab active" id="tab-pass" onclick="switchLoginMode('pass')">Password Login</button>
+                                        <button type="button" class="login-tab" id="tab-otp" onclick="switchLoginMode('otp')">Mobile & OTP</button>
+                                    </div>
+
+                                    <!-- Unified Login Form (Password) -->
+                                    <form id="unified-login-form" onsubmit="handleUnifiedLogin(event)" style="width: 100%;">
+                                        <div class="form-group">
+                                            <label for="login-username">Username / ID</label>
+                                            <input type="text" id="login-username" placeholder="e.g. admin or member_id" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="login-password">Password</label>
+                                            <div class="password-input-wrapper">
+                                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('login-password', this)" title="Toggle password visibility">
+                                                    <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                    <svg class="eye-off-icon hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            Sign In
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13 12H3"/></svg>
+                                        </button>
+                                    </form>
+
+                                    <!-- Unified Login Form (Mobile + OTP) -->
+                                    <form id="otp-login-form" onsubmit="handleOtpLoginSubmit(event)" class="hidden" style="width: 100%;">
+                                        <div class="form-group">
+                                            <label for="login-mobile">Registered Mobile Number</label>
+                                            <div class="otp-actions">
+                                                <input type="text" id="login-mobile" placeholder="10-digit number" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" style="flex:1;">
+                                                <button type="button" class="btn btn-secondary" onclick="sendSimulatedOtp()" id="send-otp-btn">Send OTP</button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group hidden" id="otp-input-group">
+                                            <label for="login-otp">Enter 4-Digit OTP</label>
+                                            <input type="text" id="login-otp" placeholder="e.g. 1234" maxlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block hidden" id="otp-verify-btn">
+                                            Verify & Login
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13 12H3"/></svg>
+                                        </button>
+                                    </form>
+                                    
+                                    <div class="auth-helper">
+                                        <span>New room member?</span>
+                                        <a href="#" onclick="switchAppView('signup-1')">Register Here</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 2: SIGNUP PAGE 1 (Basic Details) -->
+                            <div class="screen-view" id="app-view-signup-1">
+                                <div class="view-header">
+                                    <button class="back-btn" onclick="switchAppView('login')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                    </button>
+                                    <h2>Join Roomify</h2>
+                                    <div class="step-indicator">Step 1 of 2</div>
+                                </div>
+                                <div class="view-content">
+                                    <p class="section-intro">Complete your basic profile below. All fields except Email are mandatory.</p>
+                                    <form id="signup-form-1" onsubmit="handleSignup1(event)">
+                                        <div class="form-group">
+                                            <label for="member-fullname">Full Name <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="text" id="member-fullname" placeholder="Enter your full name" pattern="[a-zA-Z\s]+" title="Only alphabets and spaces allowed" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-mobile">Mobile Number <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="tel" id="member-mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" title="Must be a 10-digit mobile number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-father-mobile">Father's Mobile No (Alternate) <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="tel" id="member-father-mobile" placeholder="10-digit alternate mobile" pattern="[0-9]{10}" title="Must be a 10-digit alternate mobile number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-aadhar">Aadhar Number <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="text" id="member-aadhar" placeholder="1234-1234-1234" maxlength="14" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Attach Aadhaar Document <span style="color: var(--color-danger);">*</span></label>
+                                            <div class="custom-file-upload-wrapper" id="aadhar-upload-zone">
+                                                <input type="file" id="member-aadhar-doc" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" onchange="handleAadharDocUpload(event)">
+                                                <div class="upload-area-content" onclick="document.getElementById('member-aadhar-doc').click()">
+                                                    <div class="upload-icon-box">
+                                                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                                                    </div>
+                                                    <span id="upload-status-text">Upload PDF or Image</span>
+                                                    <span class="upload-hint">Supported formats: PDF, PNG, JPG (Max 2MB)</span>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="member-aadhar-doc-name" value="">
+                                            <input type="hidden" id="member-aadhar-doc-data" value="">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-email">Email Address</label>
+                                            <input type="email" id="member-email" placeholder="example@email.com (optional)">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-address">Permanent Address <span style="color: var(--color-danger);">*</span></label>
+                                            <textarea id="member-address" rows="2" placeholder="Full residential address" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            Continue
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 3: SIGNUP PAGE 2 (Financial Info) -->
+                            <div class="screen-view" id="app-view-signup-2">
+                                <div class="view-header">
+                                    <button class="back-btn" onclick="switchAppView('signup-1')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                    </button>
+                                    <h2>Join Roomify</h2>
+                                    <div class="step-indicator">Step 2 of 2</div>
+                                </div>
+                                <div class="view-content">
+                                    <p class="section-intro">Enter your deposit amount and scheduled month of joining.</p>
+                                    <form id="signup-form-2" onsubmit="handleSignupSubmit(event)">
+                                        <div class="form-group">
+                                            <label for="member-deposit">Deposit Paid (₹) <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="number" id="member-deposit" placeholder="Amount in INR" min="0" required>
+                                            <small class="field-hint">Specify the security deposit paid to admin</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member-joindate">Month of Joining <span style="color: var(--color-danger);">*</span></label>
+                                            <input type="month" id="member-joindate" required style="cursor: pointer;" onkeydown="return false;" onkeypress="return false;">
+                                        </div>
+                                        <div class="form-group disclaimer-box">
+                                            <input type="checkbox" id="terms-agree" required>
+                                            <label for="terms-agree" class="disclaimer-label">I certify that the above information is accurate and correct.</label>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            Submit Application
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 4: APPLICATION PENDING REVIEW -->
+                            <div class="screen-view" id="app-view-status">
+                                <div class="view-content flex-center">
+                                    <div class="status-container">
+                                        <div class="status-icon-box status-pending" id="status-display-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                        </div>
+                                        <h3 id="status-title">Application Submitted</h3>
+                                        <p id="status-desc" class="status-text-details">Under review by Admin. You can quickly log in as admin to approve this!</p>
+                                        
+                                        <!-- Summary Card -->
+                                        <div class="summary-card glass-card">
+                                            <div class="summary-row">
+                                                <span class="sum-label">Applicant:</span>
+                                                <span class="sum-val" id="status-summary-name">-</span>
+                                            </div>
+                                            <div class="summary-row">
+                                                <span class="sum-label">Mobile:</span>
+                                                <span class="sum-val" id="status-summary-mobile">-</span>
+                                            </div>
+                                            <div class="summary-row">
+                                                <span class="sum-label">Father's Mobile:</span>
+                                                <span class="sum-val" id="status-summary-father-mobile">-</span>
+                                            </div>
+                                            <div class="summary-row">
+                                                <span class="sum-label">Aadhaar Doc:</span>
+                                                <span class="sum-val" id="status-summary-aadhar-doc" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">-</span>
+                                            </div>
+                                            <div class="summary-row">
+                                                <span class="sum-label">Deposit:</span>
+                                                <span class="sum-val text-success" id="status-summary-deposit">-</span>
+                                            </div>
+                                            <div class="summary-row border-top">
+                                                <span class="sum-label">Status:</span>
+                                                <span class="status-badge-inline badge-warning" id="status-summary-badge">Pending Review</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Credentials Box (hidden initially) -->
+                                        <div class="credentials-card hidden" id="approved-credentials-box">
+                                            <h4>🎉 Application Approved!</h4>
+                                            <p>Log in with these credentials:</p>
+                                            <div class="cred-field">
+                                                <span class="cred-lbl">Username:</span>
+                                                <span class="cred-val font-mono" id="generated-username">-</span>
+                                            </div>
+                                            <div class="cred-field">
+                                                <span class="cred-lbl">Password:</span>
+                                                <span class="cred-val font-mono" id="generated-password">-</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="status-actions">
+                                            <!-- Helpful simulated shortcut to easily experience the approval flow on one screen -->
+                                            <button class="btn btn-primary btn-block" id="status-bypass-btn" onclick="autoAdminLogin()">
+                                                🔐 Log in as Admin to Approve
+                                            </button>
+                                            <button class="btn btn-secondary btn-block" onclick="resetAppFlow()">
+                                                Back to Login Gate
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 5: MEMBER DASHBOARD -->
+                            <div class="screen-view" id="app-view-dashboard">
+                                <div class="dashboard-header">
+                                    <div class="user-greeting-box" onclick="switchAppView('edit-profile')" style="cursor: pointer;">
+                                        <div class="dashboard-avatar-wrapper">
+                                            <img id="dashboard-profile-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%236366f1'><circle cx='50' cy='50' r='50'/><path d='M20,80 C20,60 30,50 50,50 C70,50 80,60 80,80' fill='none' stroke='white' stroke-width='6'/><circle cx='50' cy='30' r='15' fill='white'/></svg>" alt="Profile Picture">
+                                            <div class="edit-badge">
+                                                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <p class="greeting-sub">Member Account (Click to edit)</p>
+                                            <h3 class="greeting-name" id="dashboard-welcome-name">John Doe</h3>
+                                        </div>
+                                    </div>
+                                    <button class="logout-btn" onclick="handleLogout()" title="Log out">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1-2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                                    </button>
+                                </div>
+                                <div class="view-content no-padding">
+                                    <!-- Dynamic Rent Status Banner -->
+                                    <div class="info-banner">
+                                        <div class="info-icon">💡</div>
+                                        <div class="info-msg">Change your username, password, or profile avatar under **Edit Profile**.</div>
+                                    </div>
+
+                                    <!-- Quick Widgets -->
+                                    <div class="dash-quick-grid">
+                                        <div class="quick-card glass-card">
+                                            <span class="qc-label">Assigned Room</span>
+                                            <span class="qc-val text-primary" id="dash-room-number">Room 204</span>
+                                        </div>
+                                        <div class="quick-card glass-card">
+                                            <span class="qc-label">Deposit Paid</span>
+                                            <span class="qc-val text-success" id="dash-deposit-val">₹5,000</span>
+                                        </div>
+                                        <div class="quick-card glass-card">
+                                            <span class="qc-label">Total Rent Paid</span>
+                                            <span class="qc-val text-indigo" id="dash-total-rent-val">₹0</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Profile details -->
+                                    <div class="dash-section">
+                                        <h4>Profile Details</h4>
+                                        <div class="details-card glass-card">
+                                            <div class="detail-row">
+                                                <span class="dl-label">Email Address:</span>
+                                                <span class="dl-val" id="dash-email-val">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="dl-label">Mobile Number:</span>
+                                                <span class="dl-val" id="dash-mobile-val">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="dl-label">Father's Mobile:</span>
+                                                <span class="dl-val" id="dash-father-mobile-val">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="dl-label">Aadhar Number:</span>
+                                                <span class="dl-val font-mono" id="dash-aadhar-val">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="dl-label">Aadhaar Doc:</span>
+                                                <span class="dl-val text-primary" id="dash-aadhar-doc-val" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">-</span>
+                                            </div>
+                                            <div class="detail-row">
+                                                <span class="dl-label">Joining Date:</span>
+                                                <span class="dl-val" id="dash-joindate-val">-</span>
+                                            </div>
+                                            <div class="detail-row align-start">
+                                                <span class="dl-label">Address:</span>
+                                                <span class="dl-val text-right" id="dash-address-val">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Utility Electricity Bills -->
+                                    <div class="dash-section" id="dash-utility-section" style="margin-top: 16px;">
+                                        <h4>Active Utility Bills</h4>
+                                        <div class="bills-list" id="dash-utility-list">
+                                            <!-- Dynamically generated bills issued by the admin will render here -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Rent History -->
+                                    <div class="dash-section">
+                                        <h4>Last Rent Payments</h4>
+                                        <div class="bills-list" id="dash-rent-history-list">
+                                            <!-- Dynamically rendered rent history -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Utility Bill History -->
+                                    <div class="dash-section">
+                                        <h4>Utility Bills Paid</h4>
+                                        <div class="bills-list" id="dash-bill-history-list">
+                                            <!-- Dynamically rendered bill history -->
+                                        </div>
+                                    </div>
+
+                                    <div class="dashboard-footer-action">
+                                        <button class="btn btn-secondary btn-block" onclick="switchAppView('edit-profile')">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                            Edit Profile Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 6: EDIT PROFILE -->
+                            <div class="screen-view" id="app-view-edit-profile">
+                                <div class="view-header">
+                                    <button class="back-btn" onclick="switchAppView('dashboard')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                    </button>
+                                    <h2>Edit Profile</h2>
+                                </div>
+                                <div class="view-content">
+                                    <div class="profile-pic-editor">
+                                        <div class="avatar-edit-preview">
+                                            <img id="edit-profile-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%236366f1'><circle cx='50' cy='50' r='50'/><path d='M20,80 C20,60 30,50 50,50 C70,50 80,60 80,80' fill='none' stroke='white' stroke-width='6'/><circle cx='50' cy='30' r='15' fill='white'/></svg>" alt="Edit Avatar">
+                                        </div>
+                                        <div class="avatar-options">
+                                            <p class="options-title">Choose Preset Avatar</p>
+                                            <div class="avatar-grid">
+                                                <img class="avatar-select-item" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" onclick="selectPresetAvatar(this.src)">
+                                                <img class="avatar-select-item" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" onclick="selectPresetAvatar(this.src)">
+                                                <img class="avatar-select-item" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" onclick="selectPresetAvatar(this.src)">
+                                                <img class="avatar-select-item" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=60&ixlib=rb-4.0.3" onclick="selectPresetAvatar(this.src)">
+                                            </div>
+                                            <div class="file-upload-wrapper">
+                                                <span class="or-text">or upload custom photo</span>
+                                                <input type="file" id="custom-avatar-file" accept="image/*" class="file-input-hidden" onchange="handleCustomAvatarUpload(event)">
+                                                <label for="custom-avatar-file" class="btn btn-secondary btn-sm">Choose File</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <form id="edit-account-form" onsubmit="handleAccountUpdate(event)" style="margin-top:20px;">
+                                        <div class="form-group">
+                                            <label for="edit-username">Change Username</label>
+                                            <input type="text" id="edit-username" placeholder="New username" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-password">Change Password</label>
+                                            <input type="password" id="edit-password" placeholder="Enter new password" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="edit-mobile">Change Mobile Number</label>
+                                            <input type="text" id="edit-mobile" placeholder="10-digit number" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            Save Changes
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN 7: ADMIN DASHBOARD (Requests & active members) -->
+                            <div class="screen-view" id="app-view-admin">
+                                <div class="dashboard-header admin-bg-header">
+                                    <div>
+                                        <p class="greeting-sub">System Console</p>
+                                        <h3 class="greeting-name">Roomify Administrator</h3>
+                                    </div>
+                                    <button class="logout-btn" onclick="handleLogout()" title="Log out admin">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1-2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                                    </button>
+                                </div>
+                                <div class="view-content no-padding">
+                                                                    <!-- Navigation tabs -->
+                                    <div class="admin-tabs">
+                                        <button class="admin-tab active" id="tab-btn-dashboard" onclick="switchAdminTab('dashboard')">
+                                            Dashboard
+                                        </button>
+                                        <button class="admin-tab" id="tab-btn-members" onclick="switchAdminTab('members')">
+                                            Members
+                                        </button>
+                                        <button class="admin-tab" id="tab-btn-pending" onclick="switchAdminTab('pending')">
+                                            Requests <span class="tab-badge hidden" id="pending-badge-count">0</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- TAB CONTENT: DASHBOARD -->
+                                    <div class="admin-tab-pane active" id="tab-pane-dashboard">
+                                        <!-- Statistics Ribbon inside Dashboard module -->
+                                        <div class="admin-stats-container">
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Active Members</span>
+                                                <span class="ast-val" id="admin-stat-members">0</span>
+                                            </div>
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Pending Review</span>
+                                                <span class="ast-val text-warning" id="admin-stat-pending">0</span>
+                                            </div>
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Deposits held</span>
+                                                <span class="ast-val text-success" id="admin-stat-deposits">₹0</span>
+                                            </div>
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Rent this month</span>
+                                                <span class="ast-val text-info" id="admin-stat-rent">₹0</span>
+                                            </div>
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Oldest Member</span>
+                                                <span class="ast-val" id="admin-stat-oldest" style="font-size: 11px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px;">N/A</span>
+                                            </div>
+                                            <div class="admin-stat-card">
+                                                <span class="ast-lbl">Past Members</span>
+                                                <span class="ast-val text-danger" id="admin-stat-past">0</span>
+                                            </div>
+                                        </div>
+                                        <div class="pane-content" style="padding: 16px;">
+                                            <div class="glass-card" style="padding: 16px; margin-top: 8px; border: 1px solid var(--glass-border); background: var(--bg-secondary);">
+                                                <h4 style="font-family: var(--font-heading); margin-bottom: 8px; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                                                    📊 <span>Executive Report Summary</span>
+                                                </h4>
+                                                <p style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
+                                                    System operations are fully functional. All registration documents, lease receipts, and deactivation toggles are synchronized in real-time.
+                                                </p>
+                                                <div style="border-top: 1px solid var(--glass-border); padding-top: 10px; display: flex; justify-content: space-between; font-size: 10px;">
+                                                    <span>Database Sync: <strong style="color: var(--color-success);">ONLINE</strong></span>
+                                                    <span>Security Protocol: <strong style="color: var(--color-primary);">ACTIVE</strong></span>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Utility Light Bill Generator Form -->
+                                            <div class="glass-card" style="padding: 16px; margin-top: 16px; border: 1px solid var(--glass-border); background: var(--bg-secondary);">
+                                                <h4 style="font-family: var(--font-heading); margin-bottom: 8px; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                                                    ⚡ <span>Issue Utility Light Bill</span>
+                                                </h4>
+                                                <p style="font-size: 10px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
+                                                    Generate current month utility bill notification for all approved members with an attached receipt photo/doc.
+                                                </p>
+                                                <form id="admin-utility-form" onsubmit="issueUtilityBill(event)">
+                                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                                                        <div class="input-group-field" style="margin-bottom: 0;">
+                                                            <label style="font-size: 10px; margin-bottom: 4px; display: block; color: var(--text-muted);">Billing Month *</label>
+                                                            <input type="month" id="util-bill-month" required style="width: 100%; padding: 6px 10px; font-size: 11px; background: var(--bg-primary); border: 1px solid var(--glass-border); border-radius: 6px; color: var(--text-main);">
+                                                        </div>
+                                                        <div class="input-group-field" style="margin-bottom: 0;">
+                                                            <label style="font-size: 10px; margin-bottom: 4px; display: block; color: var(--text-muted);">Amount (₹) *</label>
+                                                            <input type="number" id="util-bill-amount" placeholder="e.g. 750" required min="1" style="width: 100%; padding: 6px 10px; font-size: 11px; background: var(--bg-primary); border: 1px solid var(--glass-border); border-radius: 6px; color: var(--text-main);">
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-group-field" style="margin-bottom: 12px;">
+                                                        <label style="font-size: 10px; margin-bottom: 4px; display: block; color: var(--text-muted);">Bill Document / Photo *</label>
+                                                        <div style="display: flex; gap: 8px; align-items: center;">
+                                                            <button type="button" class="btn-secondary" onclick="simulateBillAttachment()" id="btn-bill-attach" style="padding: 6px 12px; font-size: 11px; border-radius: 6px; white-space: nowrap;">📎 Attach Proof</button>
+                                                            <span id="bill-attach-filename" style="font-size: 10px; color: var(--text-muted); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">No proof attached</span>
+                                                        </div>
+                                                    </div>
+                                                    <button type="submit" class="btn-primary" style="width: 100%; padding: 8px; font-size: 11px; border-radius: 6px; font-weight: 700;">Generate & Notify Members</button>
+                                                </form>
+                                            </div>
+                                            <div class="glass-card" style="padding: 16px; margin-top: 16px; border: 1px solid var(--glass-border); background: var(--bg-secondary);">
+                                                <h4 style="font-family: var(--font-heading); margin-bottom: 8px; font-size: 14px; display: flex; align-items: center; gap: 6px;">
+                                                    🧾 <span>Generated Light Bills</span>
+                                                </h4>
+                                                <p style="font-size: 10px; color: var(--text-muted); line-height: 1.4; margin-bottom: 12px;">
+                                                    Review or delete light bills issued to members.
+                                                </p>
+                                                <div class="bills-list" id="admin-utility-bills-list"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- TAB CONTENT: PENDING REQUESTS -->
+                                    <div class="admin-tab-pane" id="tab-pane-pending">
+                                        <div class="pane-content">
+                                            <!-- Empty state -->
+                                            <div class="empty-state" id="pending-empty-state">
+                                                <div class="empty-icon">📂</div>
+                                                <h4>No Registration Requests</h4>
+                                                <p>New signups from the Member signup form will show up here instantly.</p>
+                                            </div>
+                                            <!-- Request List Container -->
+                                            <div class="requests-list" id="requests-list-container">
+                                                <!-- Dynamic Content Inject -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- TAB CONTENT: ACTIVE MEMBERS -->
+                                    <div class="admin-tab-pane" id="tab-pane-members">
+                                        <div class="pane-content">
+                                            <!-- Empty state -->
+                                            <div class="empty-state" id="members-empty-state">
+                                                <div class="empty-icon">👥</div>
+                                                <h4>No Active Members</h4>
+                                                <p>When registration requests are approved, active members appear here.</p>
+                                            </div>
+                                            <!-- Members List Container -->
+                                            <div class="members-list" id="members-list-container">
+                                                <!-- Dynamic Content Inject -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Android Navigation Bar -->
+                        <div class="phone-nav-bar">
+                            <button class="nav-btn-android" onclick="goBackAndroid()">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                            </button>
+                            <button class="nav-btn-android" onclick="goHomeAndroid()">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                            </button>
+                            <button class="nav-btn-android" onclick="goRecentsAndroid()">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Instruction Card -->
+        <footer class="cockpit-instructions glass-card">
+            <h4>💡 Unified Single App Simulation Workflow:</h4>
+            <ol class="step-guide">
+                <li>
+                    <strong>Step 1: Sign Up</strong>
+                    <span>Go to "Register Here" on the Phone screen, fill in details (Aadhar auto-formats as `xxxx-xxxx-xxxx`!), and submit.</span>
+                </li>
+                <li>
+                    <strong>Step 2: Admin Approval</strong>
+                    <span>Click the <strong>Log in as Admin to Approve</strong> shortcut on the pending page, or log in manually with <code>admin</code> / <code>admin</code>. Approve the request, and make a note of the system-generated credentials!</span>
+                </li>
+                <li>
+                    <strong>Step 3: Member Dashboard</strong>
+                    <span>Log out as Admin, enter the generated credentials, and log into your custom room portal!</span>
+                </li>
+                <li>
+                    <strong>Step 4: Aesthetics & Profile</strong>
+                    <span>Use the **Mode Switch** button in the cockpit header to toggle between beautiful Indigo Dark mode and clean slate Light mode! Adjust your profile details freely.</span>
+                </li>
+            </ol>
+        </footer>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
